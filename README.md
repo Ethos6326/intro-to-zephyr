@@ -1,8 +1,10 @@
 # Introduction to Zephyr with nRF boards from Nordic
 Nordic’s nRF54L15 has shown significantly low current consumption when compared to other microcontrollers. To achieve this low consumption, nRF boards have relied on the Zephyr Project to implement simple power-saving features to complement their low-power MCUs. In this format, every custom nRF PCB must be integrated into the Zephyr ecosystem. Each board must have its own devicetree to define its pin functionality and configure necessary parameters for its peripherals such as UART, I2C, and SPI. 
 ## Table of Content
-[Getting Started](#getting-started)
+[Getting Started](#getting-started-with-nordic)
 
 ## General Steps for custom nRF PCB
 ### Getting Started with Nordic 
-- test
+1. Complete Nordic Fundamental & Intermediate Course
+Nordic has created [courses](https://academy.nordicsemi.com/) for people interested in learning Zephyr RTOS and the nRF Connect SDK. The courses will run through important topics needed for nRF boards such as communication protocols such as I2C and SPI. More importantly, it will guide you on how to download the nRF Connect SDK and other dependencies. The rest of these instructions will rely on the fundamental concepts learned in these courses. If needed, supplemental resources are available online such as [Shawn Hymel's Digikey series](https://www.youtube.com/watch?v=mTJ_vKlMS_4&list=LL&index=8&t=858s) on Zephyr.
+2. 
