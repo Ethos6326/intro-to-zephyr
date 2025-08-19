@@ -20,11 +20,23 @@ Many of the headers included in this example are unnnecessary. Remove them accor
 **Key Headers**
 
 ```C
-#include "sensirion_gas_index_algorithm.h"
-
+#include "sensirion_gas_index_algorithm.h" // All headers provided by manufacturer
 #include "sensirion_common.h"
 #include "sensirion_i2c_hal.h"
 #include "sgp40_i2c.h"
+
+#include <zephyr/bluetooth/bluetooth.h> // All headers for BLE
+#include <zephyr/bluetooth/hci.h>
+#include <zephyr/bluetooth/conn.h>
+#include <zephyr/bluetooth/uuid.h>
+#include <zephyr/bluetooth/gatt.h>
+#include <bluetooth/services/lbs.h> // UUID
+#include <bluetooth/services/nus.h> // Nordic UART Service
+
+#include <zephyr/kernel.h> // Zephyr
+#include <zephyr/device.h>
+#include <zephyr/devicetree.h>
 ```
+
 
 ###
