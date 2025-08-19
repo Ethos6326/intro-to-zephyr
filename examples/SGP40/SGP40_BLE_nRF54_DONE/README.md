@@ -51,7 +51,7 @@ nrf54l15dk_nrf54l15_cpuapp.overlay
 
 This example has done it for you, specifically it has enable a I2C peripheral for the sensor. The pins were chosen were SCL as P1.11 and SDA as P1.12, however, any pins in that port could have been chosen for the specific I2C peripheral enabled as long as SCL is on a clock pin. Some pins on the nRF54L15DK are used by other components, which can be disabled, however, confirm that they are not required for usage. 
 
-![nRF54 Block Diagram](../images/nrf54_block_diagram.png)
+![nRF54 Block Diagram](../../images/nrf54_block_diagram.png)
 
 ### 3. Edit necessary headers and .c files according to manufacturer
 
