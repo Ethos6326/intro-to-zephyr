@@ -4,5 +4,5 @@ Nordic’s nRF54L15 has shown significantly low current consumption when compare
 [Getting Started](#getting-started)
 
 ## General Steps for custom nRF PCB
-# Getting Started with Nordic {#getting-started}
+### Getting Started with Nordic {#getting-started}
 - test
