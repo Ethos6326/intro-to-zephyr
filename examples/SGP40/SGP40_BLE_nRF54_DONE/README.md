@@ -1,2 +1,3 @@
 # SGP40 + BLE using nRF54L15
-Trial
+[Wiring Guide](#wiring-guide)
+## Wiring Guide
