@@ -1,10 +1,13 @@
 # SGP40 + BLE using nRF54L15
 
+## Table of content
+
 [Wiring Guide](#wiring-guide)
 
 [Firmware Overview](#firmware-overview)
 
 ## Wiring Guide for the nRF54 Development Kit using the SGP40 Breakout board
+
 | Function  | Pins |
 | ------------- | ------------- |
 | 3V3 | VDDIO |
@@ -20,7 +23,7 @@ Note: VDDIO should go to VIN for the breakout board, however, it is missing a re
 
 Many of the headers included in this example are unnecessary. Remove them accordingly. 
 
-**Key Headers**
+**Key Headers in sgp40_i2c_example_usage.c**
 
 ```C
 #include "sensirion_gas_index_algorithm.h" // All headers provided by manufacturer
@@ -49,9 +52,10 @@ Firstly, Zephyr will want the code to be associated with a "board" that has a de
 nrf54l15dk_nrf54l15_cpuapp.overlay
 ```
 
-This example has done it for you, specifically it has enable a I2C peripheral for the sensor. The pins were chosen were SCL as P1.11 and SDA as P1.12, however, any pins in that port could have been chosen for the specific I2C peripheral enabled as long as SCL is on a clock pin. Some pins on the nRF54L15DK are used by other components, which can be disabled, however, confirm that they are not required for usage. 
+This example has done it for you, specifically it has enable a I2C peripheral for the sensor. The pins were chosen were SCL as P1.11 and SDA as P1.12, however, any pins in that port could have been chosen for the specific I2C peripheral enabled as long as SCL is on a clock pin. Some pins on the nRF54L15DK are used by other components, which can be disabled, however, confirm that they are not required for usage. Use the nRF54L block diagram to see available peripherals on each port.
 
 ![nRF54 Block Diagram](/images/nrf54_block_diagram.png)
+
 
 ### 3. Edit necessary headers and .c files according to manufacturer
 
