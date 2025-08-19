@@ -20,6 +20,7 @@ Completed Tasks:
 
 1. SGP40 & BLE - VOC Sensor & Bluetooth Low Energy
 2. NFC - Near-Field Communication
+
 To-Do List:
 
 4. 
