@@ -19,7 +19,7 @@ Many of the headers included in this example are unnnecessary. Remove them accor
 
 **Key Headers**
 
-```
+```C
 #include "sensirion_gas_index_algorithm.h"
 
 #include "sensirion_common.h"
