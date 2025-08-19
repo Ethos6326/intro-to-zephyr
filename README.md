@@ -12,8 +12,8 @@ Nordic has created [courses](https://academy.nordicsemi.com/) for people interes
 2. **Download extra Nordic Applications**
    
 This project relies on Nordic tools to enable certain features.
-- nRF Connect for Desktop: Tools for Power Profiler Kit, flashing, setting the VDD voltage on nRF54L15DK, and more.
-- nRF Connect for Mobile (Android & iOS): Features for BLE such as pairing to nRF boards with Bluetooth, sending sending sensor values through NUS (Nordic UART Service), and more.
+- **nRF Connect for Desktop**: Tools for Power Profiler Kit, flashing, setting the VDD voltage on nRF54L15DK, and more.
+- **nRF Connect for Mobile** (Android & iOS): Features for BLE such as pairing to nRF boards with Bluetooth, sending sending sensor values through NUS (Nordic UART Service), and more.
 ### Understanding the Firmware
 Over my work term, I completed several tasks for the completion of the Custom PCB. These applications will need to be combined for the final product. Each application has its own READ.md to explain its relevant concepts.
 
