@@ -5,22 +5,23 @@ Nordic’s nRF54L15 has shown significantly low current consumption when compare
 
 ## General Steps for custom nRF PCB
 ### Getting Started with Nordic 
-1. Complete Nordic Fundamental & Intermediate Course
+1. **Complete Nordic Fundamental & Intermediate Course**
 
 Nordic has created [courses](https://academy.nordicsemi.com/) for people interested in learning Zephyr RTOS and the nRF Connect SDK. The courses will run through important topics needed for nRF boards such as communication protocols such as I2C and SPI. More importantly, it will guide you on how to download the nRF Connect SDK and other dependencies. The rest of these instructions will rely on the fundamental concepts learned in these courses. If needed, supplemental resources are available online such as [Shawn Hymel's Digikey series](https://www.youtube.com/watch?v=mTJ_vKlMS_4&list=LL&index=8&t=858s) on Zephyr. I also created multiple Google Slides running simple instructions for topics such as I2C and Bluetooth. In those presentations, I also suggest and recommend other resources to optimize the applications in terms of power consumption and more professional presentation.
 
-3. Download extra Nordic Applications
+2. **Download extra Nordic Applications**
+   
 This project relies on Nordic tools to enable certain features.
 - nRF Connect for Desktop: Tools for Power Profiler Kit, flashing, setting the VDD voltage on nRF54L15DK, and more.
 - nRF Connect for Mobile (Android & iOS): Features for BLE such as pairing to nRF boards with Bluetooth, sending sending sensor values through NUS (Nordic UART Service), and more.
 ### Understanding the Firmware
 Over my work term, I completed several tasks for the completion of the Custom PCB. These applications will need to be combined for the final product. Each application has its own READ.md to explain its relevant concepts.
 
-Completed Tasks:
+**Completed Tasks**:
 
 1. SGP40 & BLE - VOC Sensor & Bluetooth Low Energy
 2. NFC - Near-Field Communication
 
-To-Do List:
+**To-Do List**:
 
-4. 
+3. 
