@@ -1,0 +1,6 @@
+{
+  "files.associations": {
+    "sensirion_i2c_hal.h": "c"
+  },
+  "nrf-connect.applications": []
+}
