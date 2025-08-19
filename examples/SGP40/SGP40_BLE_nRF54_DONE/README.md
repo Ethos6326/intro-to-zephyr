@@ -15,7 +15,7 @@ Note: VDDIO should go to VIN for the breakout board, however, it is missing a re
 
 ### 1. Add all necessary includes
 
-Many of the headers included in this example are unnnecessary. Remove them accordingly. 
+Many of the headers included in this example are unnecessary. Remove them accordingly. 
 
 **Key Headers**
 
@@ -38,5 +38,16 @@ Many of the headers included in this example are unnnecessary. Remove them accor
 #include <zephyr/devicetree.h>
 ```
 
+### 2. Create devicetree overlay for the nRF54L15DK
 
-###
+Firstly, Zephyr will want the code to be associated with a "board" that has a devicetree. To enable the peripherals in that devicetree, a devicetree overlay file must be created. For any nRF54DK application, a file called nrf54l15dk_nrf54l15_cpuapp.overlay is created. 
+
+```
+nrf54l15dk_nrf54l15_cpuapp.overlay
+```
+
+This example has done it for you, specifically it has enable a I2C peripheral for the sensor. The pins were chosen were SCL as P1.11 and SDA as P1.12, however, any pins in that port could have been chosen for the specific I2C peripheral enabled as long as SCL is on a clock pin. Some pins on the nRF54L15DK are used by other components, which can be disabled, however, confirm that they are not required for usage. 
+
+### 3. Edit necessary headers and .c files according to manufacturer
+
+Sensirion provides their gas-sensing algorithm and expects you to provide the HAL for your application. In our case, the sensirion_hal_i2c.c & sgp40_i2c_example_usage.c had to be written. The sensirion_hal_i2c.c had empty functions requesting APIs for reading and writing on the I2C bus. 
