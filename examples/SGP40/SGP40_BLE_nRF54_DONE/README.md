@@ -44,6 +44,18 @@ Many of the headers included in this example are unnecessary. Remove them accord
 #include <zephyr/devicetree.h>
 ```
 
+**Key Headers in sensirion_i2c_hal.c**
+
+```C
+#include <zephyr/kernel.h>
+#include <zephyr/sys/printk.h>
+#include <zephyr/drivers/i2c.h> // I2C
+
+#include "sensirion_common.h" // Other headers from manufacturer
+#include "sensirion_config.h"
+#include "sensirion_i2c_hal.h"
+```
+
 ### 2. Create devicetree overlay for the nRF54L15DK
 
 Firstly, Zephyr will want the code to be associated with a "board" that has a devicetree. To enable the peripherals in that devicetree, a devicetree overlay file must be created. For any nRF54DK application, a file called nrf54l15dk_nrf54l15_cpuapp.overlay is created. 
