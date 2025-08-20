@@ -3,7 +3,6 @@
 ## Table of content
 
 [Wiring Guide](#wiring-guide)
-
 [Firmware Overview](#firmware-overview)
 
 ## Wiring Guide for the nRF54 Development Kit using the SGP40 Breakout board
@@ -116,7 +115,7 @@ Sensirion provides their gas-sensing algorithm and expects you to provide the HA
 **For sensirion_hal_i2c.c**
 This file requested the implementation of I2C APIs for the given system, in our case Zephyr.
 
-First, we call upon the devicetree to provide an I2C device with a node label mysensor. Then, we fill the I2C struct with the device information retrieved from the node, which is linked to an I2C binding file (i2c-device.yaml).
+First, we call upon the devicetree to provide an I2C device with a node label "mysensor". Then, we fill the I2C struct with the device information retrieved from the node, which is linked to an I2C binding file (i2c-device.yaml).
 ```
 #define I2C_NODE DT_NODELABEL(mysensor)
 /* I2C device. */
@@ -126,17 +125,72 @@ static const struct i2c_dt_spec i2c_dev = I2C_DT_SPEC_GET(I2C_NODE);
 Once this is complete, we are able to use our I2C APIs; i2c_write_dt and i2c_read_dt. 
 
 **For sgp40_i2c_example_usage.c**
-
-The implementation of BLE is portable across projects. This example relies on barebones NUS to send data across Bluetooth. 
-
-Firstly, we need to advertise as a peripheral (nRF54) for a central device (a phone) to find the device and pair. Previously, advertising was seen as a non-essential task that could be completed in the workqueue.
+Firstly, we need to advertise as a peripheral (nRF54) for a central device (a phone) to find the device and pair. In previous examples, advertising was seen as a non-essential and non-blocking task that could be completed in the workqueue. With low priority assigned to advetising, other tasks added in the future can run first.
 
 ```
+static void adv_work_handler(struct k_work *work) //workqueue for offloading
+{
+	int err = bt_le_adv_start(BT_BLE_CUSTOM, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));// reset this line to normal advertising
+	if (err) {
+		printk("Advertising failed to start (err %d)\n", err);
+		return;
+	}
+	printk("Advertising successfully started\n");
+}
+static void advertising_start(void){
+  k_work_submit(&adv_work);
+}
+```
+A work item is submitted with advertising_start, which is called once all components are ready to send data and after the device disconnects. The advertising function accepts arguments, such as BT_BLE_CUSTOM that define the advertising interval, which can be modified for different applications. Currently, the advertising interval is set to minimum of 1.1s and a maximum 1.2s. The maximum mentionned BLE header was 1.2s, which can be confirmed in documentation.
+
+Next, the completion of the BLE section can be rolled out. We add callbacks for connection states. These update the current state of the BLE Connection for us to know if the MCU is connected or not. The callbacks are useful to update variables that save the state of connection to be used in later argument conditions (xx. sample data if connected).
 
 ```
+static void connected(struct bt_conn *conn, uint8_t err){
+	if (err) {
+		printk("Connection failed, err 0x%02x %s\n", err, bt_hci_err_to_str(err));
+		return;
+	}
+    atomic_set(&ble_connected, 1);
+	printk("Connected\n");
+}
 
+static void disconnected(struct bt_conn *conn, uint8_t reason){
+	printk("Disconnected, reason 0x%02x %s\n", reason, bt_hci_err_to_str(reason));
+    atomic_set(&ble_connected, 0);
+}
 
-### . Add all necessary includes
+static void recycled_cb(void){
+	printk("Connection object available from previous conn. Disconnect is complete!\n");
+	advertising_start();
+}
+
+BT_CONN_CB_DEFINE(conn_callbacks) = {
+	.connected        = connected,
+	.disconnected     = disconnected,
+	.recycled         = recycled_cb,
+};
+```
+
+Callbacks are also available for NUS. NUS is a simple BLE GATT custom service that Nordic provides to bridge the UART interface. Since its a custom service, it has set parameters such as buffer size, which limits the length of sent data. These parameters can be altered if needed. However, currently it is set to a small buffer size. Callbacks for this service allows us to know if data is ready to be sent or the central device is ready to be notified. These flags are used to savely send data only when the devices are ready. Future work can use these flags only read data if the central device enables its notifications. Make sure to take in account that the gas sensor takes time to warm up and provide accurate measurements.
+
+```
+if (atomic_cas(&ready_to_send, 1, 0)) { // Sent flag
+	if (atomic_get(&ready_to_notify) == 0) { //Notification Flag
+		char ble_msg[254];
+		snprintf(ble_msg, sizeof(ble_msg), "Count %i\tIndex %i\n", counter, voc_index_value);
+		bt_nus_send(NULL, ble_msg, strlen(ble_msg));
+		k_msleep(1000);
+	} else {
+		// rollback ready_to_send since it wasn't actually used
+		atomic_set(&ready_to_send, 1);
+	}
+}
+```
+
+The sampling process is well-defined by the manufacturer. Read the comments/steps in the code. If needed, reference this [raspberry pi example implementation](https://github.com/Sensirion/gas-index-algorithm/blob/master/examples/raspberry-pi/algorithm_example_usage.c).
+
+### 4. Add all necessary includes
 
 Many of the headers included in this example are unnecessary. Remove them accordingly. 
 
@@ -170,5 +224,5 @@ Many of the headers included in this example are unnecessary. Remove them accord
 
 #include "sensirion_common.h" // Other headers from manufacturer
 #include "sensirion_config.h"
-#include "sensirion_i2c_hal.h"
+#include "sensirion_i2c_hal.h" 
 ```
