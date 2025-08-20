@@ -19,7 +19,7 @@ Over my work term, I completed several tasks for the completion of the Custom PC
 
 **Completed Tasks**:
 
-1. SGP40 & BLE - VOC Sensor & Bluetooth Low Energy
+1. [SGP40 & BLE](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/SGP40/SGP40_BLE_nRF54_DONE) - VOC Sensor & Bluetooth Low Energy
 2. NFC - Near-Field Communication
 
 **To-Do List**:
