@@ -172,7 +172,7 @@ BT_CONN_CB_DEFINE(conn_callbacks) = {
 };
 ```
 
-Callbacks are also available for NUS. NUS is a simple BLE GATT custom service that Nordic provides to bridge the UART interface. Since its a custom service, it has set parameters such as buffer size, which limits the length of sent data. These parameters can be altered if needed. However, currently it is set to a small buffer size. Callbacks for this service allows us to know if data is ready to be sent or the central device is ready to be notified. These flags are used to savely send data only when the devices are ready. Future work can use these flags only read data if the central device enables its notifications. Make sure to take in account that the gas sensor takes time to warm up and provide accurate measurements.
+Callbacks are also available for NUS. NUS is a simple BLE GATT custom service that Nordic provides to bridge the UART interface. Since its a custom service, it has set parameters such as buffer size, which limits the length of sent data. These parameters can be altered if needed. However, currently it is set to a small buffer size. Callbacks for this service allows us to know if data is ready to be sent or the central device is ready to be notified. These flags are used to savely send data only when the devices are ready. Future work can use these flags only read data if the central device enables its notifications. Make sure to take in account that the gas sensor takes time to warm up and provide accurate measurements. REMOVE THE k_msleep(). 
 
 ```
 if (atomic_cas(&ready_to_send, 1, 0)) { // Sent flag
