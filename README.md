@@ -20,8 +20,11 @@ Over my work term, I completed several tasks for the completion of the Custom PC
 **Completed Tasks**:
 
 3. [SGP40 & BLE](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/SGP40/SGP40_BLE_nRF54_DONE) - VOC Sensor & Bluetooth Low Energy
-4. NFC - Near-Field Communication
+4. [NFC - Near-Field Communication](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/NFC_URL_DONE) - NFC sample working that opens a website on phones when tapped.
 
 ### 3. Potential Steps for Custom PCB
 
-As any future purchase of a nRF PCB will be past my work term, I will need to suggest potential steps I would take if I received.
+As any future purchase of a nRF54 PCB will be past my workterm, I will suggest potential steps I would take if I would have received the PCB. 
+
+A custom PCB needs to be safely integrated into the Zephyr Ecosystem. To do so, we need to understand how boards conforms to Zephyr's standards. Typical applications rely on previously built board targets made for development kits to define their base pins. A devicetree overlay is then added to the application to enable peripherals needed from that board target and define pins to said peripherals. This overlay contains bindings(.yaml) that are assigned to devices for Zephyr to understand their purpose and demand required properties for this device (ex. I2C Address for an I2C device). The example applications have overlays included, however, to see what the .yaml looks like you need to build the project or look directly at the Zephyr Project Github repository. 
+
