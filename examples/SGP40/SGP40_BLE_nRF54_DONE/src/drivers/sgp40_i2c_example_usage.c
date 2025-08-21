@@ -206,7 +206,7 @@ int main(void) {
                 char ble_msg[254];
                 snprintf(ble_msg, sizeof(ble_msg), "Count %i\tIndex %i\n", counter, voc_index_value);
                 bt_nus_send(NULL, ble_msg, strlen(ble_msg));
-                k_msleep(1000);
+                k_msleep(1000); //remove
             } else {
                 // rollback ready_to_send since it wasn't actually used
                 atomic_set(&ready_to_send, 1);
