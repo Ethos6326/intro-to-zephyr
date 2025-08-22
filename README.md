@@ -24,8 +24,9 @@ Over my work term, I completed several tasks for the completion of the Custom PC
 
 **Look Through Completed Tasks**:
 
-3. [SGP40 & BLE](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/SGP40/SGP40_BLE_nRF54_DONE) - VOC Sensor & Bluetooth Low Energy
-4. [NFC - Near-Field Communication](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/NFC_URL_DONE) - NFC sample working that opens a website on phones when tapped.
+- [SGP40 & BLE](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/SGP40/SGP40_BLE_nRF54_DONE) - VOC Sensor & Bluetooth Low Energy
+- [NFC - Near-Field Communication](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/NFC_URL_DONE) - NFC sample working that opens a website on phones when tapped.
+- [E-Paper Display](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/E_Paper_SPI_nRF54) - Displaying words on 200x200 E-Paper display(uses SSD1681) using [LVGL](https://docs.lvgl.io/master/intro/getting_started/learn_the_basics.html#overview) and [MIPI-DBI Device Driver API](https://docs.nordicsemi.com/bundle/ncs-2.1.2/page/zephyr/hardware/peripherals/display/index.html).
 
 ### 3. Potential Steps for Custom PCB
 
