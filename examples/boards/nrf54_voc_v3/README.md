@@ -26,6 +26,8 @@ By default, the nRF Connect SDK looks for boards in the Zephyr defined folder me
 
 Navigate to the Settings of the nRF Connect Extension (File -> Preferences -> Settings -> Extensions -> nRF Connect -> Board Roots -> Add Item), then add your board directory.
 
+![Navigating](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/add_board_root_vscode.gif)
+
 ## 4. Edit generated board files
 
 Look at the board folder you created. Inside you will various files such a Kconfig, DTSI, DTS and yaml. These files are the exact same that are made for the devkits, however, now it is named differently. Sadly, for the nRF54L15, the files require some tweaking and some files must created, according to the dev kit.
