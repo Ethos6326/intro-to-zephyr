@@ -12,7 +12,7 @@ I have had trouble in the past copying files directly into the boards folder fro
 
 Open VS Code and go to the nRF Connect VS Code extension. Under the Welcome tab, it should say "Create a new board". Once clicked, it will open a window that can be easily filled. Refer to the nRF course naming coventions for how to fill the fields. Here is a snapshot of what course says.
 
-IMAGE of Create a new board fields defined in NRF Course.
+![Create a new board fields defined in NRF Course](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/nrf_course_new_board.png)
 
 It is important to fill in and remember the names you input. Ensure you changed the Board root to where your board folder is located. Once generated, you can open your board files in the generated folder located at your board root. 
 
