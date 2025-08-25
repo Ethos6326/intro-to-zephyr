@@ -34,3 +34,8 @@ As any future purchase of a nRF54 PCB will be past my workterm, I will suggest p
 
 A custom PCB needs to be safely integrated into the Zephyr Ecosystem. To do so, we need to understand how boards conforms to Zephyr's standards. Typical applications rely on previously built board targets made for development kits to define their base pins. A devicetree overlay is then added to the application to enable peripherals needed from that board target and define pins to said peripherals. This overlay contains bindings(.yaml) that are assigned to devices for Zephyr to understand their purpose and demand required properties for this device (ex. I2C Address for an I2C device). The example applications have overlays included, however, to see what the .yaml looks like you need to build the project or look directly at the Zephyr Project Github repository. 
 
+I have created an example board that has all needed peripherals and disables some that will not be used in the PCB (ex. uart20 & uart30). Read how I completed this in the README.md over there.
+
+**Understand how to make custom board definition based on example**
+
+- Custom Board - Created custom board definition that was tested on the nRF54L15DK.
