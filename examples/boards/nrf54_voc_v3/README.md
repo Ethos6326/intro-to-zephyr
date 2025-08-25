@@ -14,7 +14,11 @@ Open VS Code and go to the nRF Connect VS Code extension. Under the Welcome tab,
 
 ![Create a new board fields defined in NRF Course](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/nrf_course_new_board.png)
 
-It is important to fill in and remember the names you input. Ensure you changed the Board root to where your board folder is located. Once generated, you can open your board files in the generated folder located at your board root. 
+It is important to fill in and remember the names you input. Ensure you changed the Board root to where your board folder is located. Once generated, you can open your board files in the generated folder located at your board root.
+
+Here is mine for reference.
+
+IMAGE of Example custom board fields filled
 
 ## 3. Point the build system to the custom board root directory
 
