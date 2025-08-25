@@ -18,7 +18,7 @@ It is important to fill in and remember the names you input. Ensure you changed 
 
 Here is mine for reference.
 
-IMAGE of Example custom board fields filled
+![Example custom board fields filled](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/create_a_new_board_example.png)
 
 ## 3. Point the build system to the custom board root directory
 
