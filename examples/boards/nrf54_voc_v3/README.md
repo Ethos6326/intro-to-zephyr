@@ -44,6 +44,8 @@ When generated, the pin control file will be empty and contain no peripherals. T
 
 To not use an .overlay, copy your typical pin selection code to nrf54_voc_v3-pinctrl.dtsi. It is that simple, however, know these pins will be configured for every application that uses this board.
 
+![Diagram](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/adding_pin_selection_in_overlay_or_pinctrl.png)
+
 For the future applications created for the prototype, it would be recommended to add the pin selection in nrf54_voc_v3-pinctrl.dtsi for it to be reused.
 
 ### **nrf54_voc_v3_common.dtsi**
