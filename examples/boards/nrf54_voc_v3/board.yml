@@ -1,0 +1,8 @@
+board:
+  name: nrf54_voc_v3
+  vendor: nordic
+  socs:
+  - name: nrf54l15
+    variants:
+    - name: xip
+      cpucluster: cpuflpr

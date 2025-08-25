@@ -1,0 +1,10 @@
+identifier: nrf54_voc_v3/nrf54l15/cpuapp
+name: nrf54 voc v3
+vendor: nordic
+arch: arm
+toolchain:
+  - zephyr
+sysbuild: true
+ram: 188
+flash: 324
+supported: []
