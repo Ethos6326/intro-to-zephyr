@@ -42,8 +42,6 @@ This file is a Kconfig fragment that is directly merged into the final build for
 
 When generated, the pin control file will be empty and contain no peripherals. The pin control configuration for the dev kits will contain peripherals such as uart20 and uart30 (for debugging), spi00 (for external flash), and more that are not entirely necessary for a custom PCB. Additionally, there are two ways to handle the pin mux: one is having the pins defined in nrf54_voc_v3-pinctrl.dtsi directly which means any application that uses this board will have these pins mapped out and the other is having the pin control file empty for the board and handling it in an .overlay file for every application. Currently, the nrf54_voc_v3-pinctrl.dtsi published in this repository relies on an external overlay provided by an application.
 
-IMAGE of pin selection pointing to 2 files.
-
 To not use an .overlay, copy your typical pin selection code to nrf54_voc_v3-pinctrl.dtsi. It is that simple, however, know these pins will be configured for every application that uses this board.
 
 For the future applications created for the prototype, it would be recommended to add the pin selection in nrf54_voc_v3-pinctrl.dtsi for it to be reused.
@@ -79,4 +77,4 @@ The content in the overlays should match the overlays in the example firmware fo
 
 Now when specifying the board target, choose your board by clicking "Custom" and searching your board by name. 
 
-IMAGE of VS Code Build Config
+![VS Code Build Config](https://github.com/Ethos6326/intro-to-zephyr/blob/main/images/edit_build_config_nrf_connect.gif)
