@@ -27,6 +27,68 @@
 
 This example requires a display that is connected through SPI. Typically, for using SPI, the application's overlay would enable a SPI peripheral and define the pins for the communication protocol. In this project, this step was completed, however, on top of SPI, an MIPI-DBI SPI node to hold the e-paper controller. MIPI-DBI is an interface capable of controlling compliant displays. Zephyr lists that [MIPI-DBI has 3 interface types](https://docs.zephyrproject.org/latest/hardware/peripherals/mipi_dbi.html) including SPI. To allow this, the SPI device must be linked for the controller to MIPI-DBI commands in the overlay.  
 
+```C
+#include <zephyr/dt-bindings/mipi_dbi/mipi_dbi.h>
+
+/* uart20 is being used for serial communication, so use spi21*/ 
+&spi21 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&spi21_default>;
+    pinctrl-1 = <&spi21_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+};
+
+
+/ {
+    chosen {
+        zephyr,display = &epaper;
+    };
+
+    mipi_dbi_waveshare_epaper {
+    compatible = "zephyr,mipi-dbi-spi";
+    spi-dev = <&spi21>;
+    dc-gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+    reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
+
+    #address-cells = <1>;
+    #size-cells = <0>;
+    // write-only;
+
+        epaper: ssd16xxfb@0 {
+            compatible = "solomon,ssd1681";
+            mipi-max-frequency = <24000000>;
+            reg = <0>;
+            rotation = <270>;
+            width = <200>;
+            height = <200>;
+            busy-gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;
+        };
+    };
+};
+
+&pinctrl {
+    spi21_default: spi21_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 11)>,
+            <NRF_PSEL(SPIM_MOSI, 1, 13)>,
+            <NRF_PSEL(SPIM_MISO, 1, 14)>;
+        };
+    };  
+    spi21_sleep: spi21_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 11)>,
+            <NRF_PSEL(SPIM_MOSI, 1, 13)>,
+            <NRF_PSEL(SPIM_MISO, 1, 14)>;
+            low-power-enable;
+        };
+    };
+};
+
+
+```
+
 ## Run through LVGL
 
 ## Future work: Using EEZ Studio
