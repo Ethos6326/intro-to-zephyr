@@ -86,10 +86,19 @@ This example requires a display that is connected through SPI. Typically, for us
         };
     };
 };
-
-
 ```
 
 ## Run through LVGL
 
+LVGL is a versatile graphics library capable of making various different visual designs. It is commonly used in Zephyr projects. LVGL has plenty of documentation and a helpful start-up guide.
+
+[IMAGE of LVGL sample]
+
+Using the general framework provided by LVGL, we understand that LVGL needs a display and a method to flush this display. The flush callback is dependent on the system, therefore, LVGL allows users to customize to their application. For this project, the option to use Zephyr's Display APIs is available to binding to the necessary controller. Zephyr forwards the request to the SSD1681 Driver which is then connected to MIPI-DBI helpers that send commands and data over SPI. 
+
+Once the flush callback is filled, the only other custom lines of code are the defining the device to the SSD1681 driver and checking the connection.
+
 ## Future work: Using EEZ Studio
+
+
+
