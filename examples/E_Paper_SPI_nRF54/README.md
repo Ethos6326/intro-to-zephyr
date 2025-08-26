@@ -2,13 +2,13 @@
 
 ## Table of content
 
-Wiring Diagram
+[Wiring Diagram](#wiring-diagram)
 
-Getting Started with Displays in Zephyr
+[Getting Started with Displays in Zephyr](#getting-started-with-displays-in-zephyr)
 
-Run through LVGL
+[Run through LVGL](#run-through-lvgl)
 
-Future work: Using EEZ Studio
+[Future work: Using EEZ Studio](#future-work:-using-eez-studio)
 
 ## Wiring Diagram 
 
@@ -16,7 +16,7 @@ Future work: Using EEZ Studio
 | --- | --- |
 | VCC | VDDIO |
 | GND | GND |
-| DIN | P1.13 |
+| DIN/MOSI | P1.13 |
 | CLK | P1.11 |
 | CS | P1.8 |
 | DC | P1.9 |
