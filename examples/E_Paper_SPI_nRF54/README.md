@@ -28,7 +28,7 @@
 This example requires a display that is connected through SPI. Typically, for using SPI, the application's overlay would enable a SPI peripheral and define the pins for the communication protocol. In this project, this step was completed, however, on top of SPI, an MIPI-DBI SPI node to hold the e-paper controller. MIPI-DBI is an interface capable of controlling compliant displays. Zephyr lists that [MIPI-DBI has 3 interface types](https://docs.zephyrproject.org/latest/hardware/peripherals/mipi_dbi.html) including SPI. To allow this, the SPI device must be linked for the controller to MIPI-DBI commands in the overlay.  
 
 **nrf54l15dk_nrf54l15_cpuapp_ns.overlay**
-```C
+```dts
 #include <zephyr/dt-bindings/mipi_dbi/mipi_dbi.h>
 
 /* uart20 is being used for serial communication, so use spi21*/ 
