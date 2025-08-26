@@ -38,4 +38,4 @@ I have created an example board that has all needed peripherals and disables som
 
 **Understand how to make custom board definition based on example**
 
-- Custom Board - Created custom board definition that was tested on the nRF54L15DK.
+- [Custom Board](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/boards/nrf54_voc_v3) - Created custom board definition that was tested on the nRF54L15DK.
