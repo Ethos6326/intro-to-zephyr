@@ -8,7 +8,7 @@
 
 [Run through LVGL](#run-through-lvgl)
 
-[Future work: Using EEZ Studio](#future-work:-using-eez-studio)
+[Future work: Using EEZ Studio](#future-work-using-eez-studio)
 
 ## Wiring Diagram 
 
