@@ -35,7 +35,7 @@ Over my work term, I completed several tasks for the completion of the Custom PC
 
 ### 3. Potential Steps for Custom PCB
 
-As any future purchase of a nRF54 PCB will be past my workterm, I will suggest potential steps I would take if I would have received the PCB. 
+As I have never ordered custom PCB, I will suggest potential steps I would take if I would have received the PCB. I can still test the custom devicetree source files on the Dev kit.
 
 A custom PCB needs to be safely integrated into the Zephyr Ecosystem. To do so, we need to understand how boards conforms to Zephyr's standards. Typical applications rely on previously built board targets made for development kits to define their base pins. A devicetree overlay is then added to the application to enable peripherals needed from that board target and define pins to said peripherals. This overlay contains bindings(.yaml) that are assigned to devices for Zephyr to understand their purpose and demand required properties for this device (ex. I2C Address for an I2C device). The example applications have overlays included, however, to see what the .yaml looks like you need to build the project or look directly at the Zephyr Project Github repository. 
 
