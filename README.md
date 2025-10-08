@@ -12,7 +12,7 @@ Nordic’s nRF54L15 has shown significantly low current consumption when compare
 ### 1. Getting Started with Nordic 
 **Complete Nordic Fundamental & Intermediate Course**
 
-Nordic has created [courses](https://academy.nordicsemi.com/) for people interested in learning Zephyr RTOS and the nRF Connect SDK. The courses will run through important topics needed for nRF boards such as communication protocols such as I2C and SPI. More importantly, it will guide you on how to download the nRF Connect SDK and other dependencies. The rest of these instructions will rely on the fundamental concepts learned in these courses. If needed, supplemental resources are available online such as [Shawn Hymel's Digikey series](https://www.youtube.com/watch?v=mTJ_vKlMS_4&list=LL&index=8&t=858s) on Zephyr. I also have created multiple Google Slides running through concepts for topics such as I2C and Bluetooth. In those presentations, I also suggest and recommend other resources to optimize the applications in terms of power consumption and more professional presentation.
+Nordic has created [courses](https://academy.nordicsemi.com/) for people interested in learning Zephyr RTOS and the nRF Connect SDK. The courses will run through important topics needed for nRF boards such as communication protocols such as I2C and SPI. More importantly, it will guide you on how to download the nRF Connect SDK and other dependencies. The rest of these instructions will rely on the fundamental concepts learned in these courses. If needed, supplemental resources are available online such as [Shawn Hymel's Digikey series](https://www.youtube.com/watch?v=mTJ_vKlMS_4&list=LL&index=8&t=858s) on Zephyr. 
 
 **Read Nordic Devzone tickets about the nRF54**
 
@@ -25,7 +25,6 @@ This project relies on Nordic tools to enable certain features.
 - **nRF Connect for Mobile** (Android & iOS): Features for BLE such as pairing to nRF boards with Bluetooth, sending sending sensor values through NUS (Nordic UART Service), and more.
 
 ### 2. Understanding the Firmware
-Over my work term, I completed several tasks for the completion of the Custom PCB. These applications will need to be combined for the final product. Each application has its own READ.md to explain its relevant concepts. Go through these examples to understand how they were implemented on the Dev kit.
 
 **Look Through Completed Tasks**:
 
@@ -34,8 +33,6 @@ Over my work term, I completed several tasks for the completion of the Custom PC
 - [E-Paper Display](https://github.com/Ethos6326/intro-to-zephyr/tree/main/examples/E_Paper_SPI_nRF54) - 200x200 E-Paper display(uses SSD1681) using [LVGL](https://docs.lvgl.io/master/intro/getting_started/learn_the_basics.html#overview) and [MIPI-DBI Device Driver API](https://docs.nordicsemi.com/bundle/ncs-2.1.2/page/zephyr/hardware/peripherals/display/index.html).
 
 ### 3. Potential Steps for Custom PCB
-
-As I have never ordered custom PCB, I will suggest potential steps I would take if I would have received the PCB. I can still test the custom devicetree source files on the Dev kit.
 
 A custom PCB needs to be safely integrated into the Zephyr Ecosystem. To do so, we need to understand how boards conforms to Zephyr's standards. Typical applications rely on previously built board targets made for development kits to define their base pins. A devicetree overlay is then added to the application to enable peripherals needed from that board target and define pins to said peripherals. This overlay contains bindings(.yaml) that are assigned to devices for Zephyr to understand their purpose and demand required properties for this device (ex. I2C Address for an I2C device). The example applications have overlays included, however, to see what the .yaml looks like you need to build the project or look directly at the Zephyr Project Github repository. 
 
